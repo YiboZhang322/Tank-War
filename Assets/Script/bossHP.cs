@@ -50,6 +50,7 @@ public class BossHealth : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    public GameObject WinImage;
     void Die()
     {
         Time.timeScale = 0;
@@ -58,12 +59,14 @@ public class BossHealth : MonoBehaviour
         {
            
             text.text = "LOSE";
+            WinImage.SetActive(false);
             NextBTN.SetActive(false);
         }
         else
         {
             if (explosionEffect != null)
                 Instantiate(explosionEffect, transform.position, Quaternion.identity);
+            WinImage.SetActive(true);
             text.text = "WIN";
             NextBTN.SetActive(true);
             Destroy(gameObject);

@@ -14,10 +14,19 @@ public class Boss : MonoBehaviour
     public ParticleSystem FirePS;
     public AudioClip AttackClip,HitClip;
     private AudioSource audioSource;
+    public float HitTimer;
+    private bool isHit;
     private void OnCollisionEnter(Collision collision)
     {
+        if (isHit)
+        {
+            Destroy(collision.gameObject);
+            return;
+        }
+          
         if (collision.gameObject.CompareTag("shell"))
         {
+            isHit = true;
             if (GameManager.Instance.isFire)
                 isFireing = true;
             audioSource.clip = HitClip;
@@ -35,7 +44,15 @@ public class Boss : MonoBehaviour
     void Update()
     {
         if (target == null || firePoint == null) return;
-
+        if(isHit)
+        {
+            HitTimer += Time.deltaTime;
+            if(HitTimer>=5)
+            {
+                isHit = false;
+                HitTimer = 0;
+            }
+        }
 
         timer += Time.deltaTime;
 

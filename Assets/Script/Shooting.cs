@@ -17,9 +17,11 @@ public class Shooting : MonoBehaviour
     public int trajectoryResolution = 50;
     public float timeStep = 0.05f;
     public bool stopAtGround = true;
-
+    public bool isBoss;
+    private float ShoTime;
     void Start()
     {
+        ShoTime = 10;
         shelltext.text = "X " + num;
 
         if (lineRenderer == null)
@@ -33,7 +35,19 @@ public class Shooting : MonoBehaviour
     {
         Move();
         DrawTrajectory();
-        Shoot();
+        if(isBoss)
+        {
+            ShoTime += Time.deltaTime;
+            if(ShoTime>=3)
+            {
+                Shoot();
+            }
+        }
+        else
+        {
+            Shoot();
+        }
+       
     }
     private bool isEnd;
     private void Shoot()
@@ -47,6 +61,7 @@ public class Shooting : MonoBehaviour
         {
             if (num > 0)
             {
+                ShoTime = 0;
                 Vector3 launchDir = firePoint.forward.normalized;
 
                 GameObject bullet = Instantiate(spherePrefab, firePoint.position, firePoint.rotation);

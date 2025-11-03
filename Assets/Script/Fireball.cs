@@ -19,6 +19,11 @@ public class Fireball : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
+        Debug.Log(collision.transform.name) ;
+        if(collision.transform.CompareTag("Player"))
+        {
+            collision.transform.GetComponent<Player>().bossHealth.TakeDamage(damage);
+        }
         Destroy(gameObject);
     }
 }

@@ -14,7 +14,7 @@ public class HitScore : MonoBehaviour
     {
         if (collision.gameObject.tag == "Shell")
         {
-            player.GetComponent<Shooting>().mainscore += score;
+         //   player.GetComponent<Shooting>().mainscore += score;
         }
     }
 }

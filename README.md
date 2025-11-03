@@ -15,7 +15,7 @@
 ## Game Overview
 
 Core Concept:
-Desk Defense is a small-scale 3D shooting game that takes place entirely on a wooden desk inside a cozy room. The idea is simple — you control a miniature cannon sitting on a desk, surrounded by everyday objects like books, tissue boxes, wine bottles, and cups. Your mission is to knock down toy soldier enemies placed around the table while avoiding damage to the surrounding items. The challenge is to aim carefully, control your power, and maximize your score by hitting only the right targets.
+Desk Defense is a small-scale 3D shooting game that takes place entirely on a wooden desk inside a cozy room. The idea is simple — you control a miniature cannon sitting on a desk, surrounded by everyday objects like shelf, tissue boxes, plates, and cups. Your mission is to knock down toy soldier enemies placed around the table while avoiding damage to the surrounding items. The challenge is to aim carefully, control your power, and maximize your score by hitting only the right targets.
 
 Related genres:
 Primary Genres: Casual, Shooter, Physics-based
@@ -80,9 +80,8 @@ Game World:
 All gameplay takes place on a desk inside a small, sunlit room. The surrounding space — chairs, windows, and walls — adds realism without distracting the player.
 
 Objects:
-Tissue box
-Books
-Wine bottles
+Shelf
+Plates
 Cups and glasses
 Toy targets and so on
 

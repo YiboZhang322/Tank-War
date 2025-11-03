@@ -32,17 +32,19 @@ public class BoundedRandomFly : MonoBehaviour
         flatTarget.y = 0;
         flatTarget.Normalize();
 
-        transform.forward = Vector3.Lerp(flatForward, flatTarget, Time.deltaTime * turnSpeed);
+        transform.forward = Vector3.Slerp(flatForward, flatTarget, Time.deltaTime * turnSpeed);
 
         transform.position += transform.forward * speed * Time.deltaTime;
 
-        if (!IsInsideBounds(transform.position))
+        Vector3 nextPosition = transform.position + transform.forward * speed * Time.deltaTime * 5f;
+        if (!IsInsideBounds(nextPosition))
         {
-            targetDirection = (areaCenter - transform.position).normalized;
-            targetDirection.y = 0f;
+            Vector3 toCenter = (areaCenter - transform.position).normalized;
+            toCenter.y = 0f;
+            targetDirection = Vector3.Slerp(targetDirection, toCenter, 0.3f).normalized;
         }
 
-        if (Random.value < 0.01f)
+        if (Random.value < 0.005f) 
             ChooseNewDirection();
     }
 

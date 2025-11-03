@@ -1,6 +1,7 @@
 # Game Design Document (GDD)
 
 ## Table of Contents
+
 - [Game Overview](#game-overview)
 - [Story and Narrative](#story-and-narrative)
 - [Gameplay and Mechanics](#gameplay-and-mechanics)
@@ -12,6 +13,7 @@
 - [Possible Challenges](#possible-challenges)
 
 ## Game Overview
+
 Core Concept:
 Desk Defense is a small-scale 3D shooting game that takes place entirely on a wooden desk inside a cozy room. The idea is simple — you control a miniature cannon sitting on a desk, surrounded by everyday objects like books, tissue boxes, wine bottles, and cups. Your mission is to knock down toy soldier enemies placed around the table while avoiding damage to the surrounding items. The challenge is to aim carefully, control your power, and maximize your score by hitting only the right targets.
 
@@ -34,6 +36,7 @@ Realistic Physics: Objects react naturally when hit — cups might wobble, and t
 Skill-based Aiming: Easy to pick up, but accuracy and precision decide your final score.
 
 ## Story and Narrative
+
 Backstory:
 There isn’t a deep story here — the fun comes from the imagination. You are a small desk cannon built for “Desk Defense.” The toy soldiers have invaded your workspace, and you must protect your territory by taking them down one by one. Every object around you — from books to bottles — is part of your battleground.
 
@@ -52,11 +55,19 @@ Left / Right Arrow Keys: Move the cannon horizontally
 Up / Down Arrow Keys: Adjust shooting angle
 Spacebar: Fire the cannonball
 
+Power-up System:
+Ammo Plane: There is a paper airplane flying in the middle of the table.
+Acquiring Upgrades: The player can shoot down this plane to collect a special ammunition upgrade.
+Incendiary Ammo: This upgraded cannonball sets hit enemies on fire, dealing damage over time. This is highly effective for clearing groups of targets and achieving a high score.
+
 Gameplay Goal:
-Knock down all toy enemies while avoiding friendly objects. Damaging neutral items reduces your final score.
+Stage Progression Requirement: The primary goal of the first stage is to achieve a minimum score threshold within the limited number of cannonballs.
+Success: Reaching or exceeding the target score allows the player to advance to the second (Hard) stage.
+Failure: If the player fails to reach the required score after using all cannonballs, the game ends in failure. The player must then retry the stage.
 
 Progression:
-Each round introduces slightly more complex setups — more obstacles, tighter spaces, and more targets.
+Stage 1 (Medium): Introduces the core aiming mechanics and the ammo plane power-up system. The challenge is to strategically use standard and incendiary ammo to maximize the score and meet the progression requirement.
+Stage 2 (Hard): There is a level called "Enemy Leader". In this level, players can bring all the burning cannonballs they have collected to this area, which adds an element of resource management.
 
 Physics System:
 Unity’s built-in PhysX handles gravity, collisions, and object movement. Every shot feels satisfying when something tumbles or falls realistically.
@@ -99,18 +110,20 @@ When all bullets are used, the game automatically brings up the result screen, d
 From there, user can either hit Start Over to replay the same level or choose Next Level to move on to the harder stage.
 
 ## Technology and Tools
- 
+
 Engine: Unity6
 Version Control: GitHub
 Project Management: Trello
 Additional Tools: Audacity, image editing software
 
 ## Team Communication and Task Assignment
+
 English language communication
 Discord for daily communication
 Trello for task management
 
 ## Possible Challenges
+
 Performance Optimization: Managing physics calculations for WebGL
 Collision Stability: Small-scale models sometimes behave unpredictably under physics simulation.
 Level Design: Creating satisfying destruction scenarios
